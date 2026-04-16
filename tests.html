@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tests &amp; Assessments - Academic Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#f9f8ff",
+                    "tertiary-fixed-dim": "#e57d21",
+                    "on-tertiary": "#fff7f4",
+                    "on-primary-fixed-variant": "#000a26",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#cde5fc",
+                    "primary-dim": "#004bba",
+                    "inverse-surface": "#0d0e12",
+                    "on-tertiary-fixed-variant": "#502500",
+                    "surface-container": "#ededf6",
+                    "surface-variant": "#e1e2ed",
+                    "on-surface-variant": "#5d5f68",
+                    "on-background": "#30323b",
+                    "on-error": "#fff7f6",
+                    "surface-tint": "#0256d2",
+                    "on-primary-container": "#000000",
+                    "background": "#faf8fe",
+                    "outline-variant": "#b0b1bc",
+                    "inverse-on-surface": "#9d9ca2",
+                    "on-secondary-fixed": "#2b4253",
+                    "error-container": "#fa746f",
+                    "on-tertiary-fixed": "#0f0400",
+                    "on-secondary-fixed-variant": "#475e70",
+                    "secondary": "#4b6274",
+                    "surface-container-highest": "#e1e2ed",
+                    "tertiary-fixed": "#f68a2f",
+                    "primary-fixed-dim": "#3873ef",
+                    "outline": "#797a84",
+                    "on-secondary": "#f5f9ff",
+                    "error-dim": "#67040d",
+                    "tertiary": "#954b00",
+                    "secondary-dim": "#3f5668",
+                    "secondary-fixed-dim": "#bfd7ed",
+                    "on-surface": "#30323b",
+                    "inverse-primary": "#5b8cff",
+                    "surface-container-high": "#e7e7f1",
+                    "error": "#a83836",
+                    "surface-bright": "#faf8fe",
+                    "tertiary-dim": "#834100",
+                    "on-tertiary-container": "#421e00",
+                    "on-secondary-container": "#3d5466",
+                    "surface-container-low": "#f4f3fa",
+                    "on-error-container": "#6e0a12",
+                    "on-primary-fixed": "#000000",
+                    "surface-dim": "#d9d9e4",
+                    "tertiary-container": "#f68a2f",
+                    "primary-fixed": "#4880fd",
+                    "primary": "#0256d2",
+                    "surface": "#faf8fe",
+                    "primary-container": "#4880fd",
+                    "secondary-container": "#cde5fc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(250, 248, 254, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Sidebar Navigation (Drawer) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 bg-slate-50 dark:bg-slate-900 h-screen w-64 rounded-r-3xl z-40 transition-all ease-out duration-300 font-manrope tracking-tight shadow-none border-r border-outline-variant/10">
+<div class="flex items-center gap-3 px-3 py-6 mb-8">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-blue-800 dark:text-blue-200">Academic Atelier</h1>
+<p class="text-xs font-medium text-slate-400 tracking-wider">PREMIUM WORKSPACE</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 rounded-xl hover:translate-x-1 transition-transform duration-200" href="index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 rounded-xl hover:translate-x-1 transition-transform duration-200" href="notes.html">
+<span class="material-symbols-outlined" data-icon="play_lesson">play_lesson</span>
+<span>Notes &amp; Videos</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 font-semibold rounded-xl shadow-sm hover:translate-x-1 transition-transform duration-200" href="tests.html">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span>Tests &amp; PYQs</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span>Announcements</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span>Feedback</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a focused student in a minimalist library setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmT9E_JL1gGHh6DBq_IjaIx2CvvV6OWVdj3QrFrO141dMBMCNhFlbpxuPdv8j5ByjP5Ui6ubagVjs2H65Y8lTscXXuOSyaxrEBkvYXUmQyfLqVHZK3ohAySsN13F_xEdocBOUJx4aU5fi9oMknTM2-vEkJr6eQxIljE8f8v0DQJ45U-D2iqGZiA1T-aIDuLkMa51GnjFyZNqBwvSSYus9-ykCQMsyS5azxYlotzLdGX0TIU9dHISo-8R8IzAXB0bXwnW8w_dG9eSE"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold truncate">Student Profile</p>
+<p class="text-xs text-slate-500 truncate">Academic Atelier</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="settings">settings</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 h-screen overflow-y-auto bg-surface relative flex-1 p-8 md:p-12">
+<header class="mb-12">
+<h2 class="font-headline font-extrabold text-4xl text-on-surface tracking-tight mb-2">Tests &amp; Assessments</h2>
+<p class="text-on-surface-variant text-lg max-w-2xl">Refine your knowledge with curated testing modules designed for comprehensive academic mastery.</p>
+</header>
+<!-- Test Selection Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Daily Quizzes Card -->
+ <a href="quiz.html">
+<div class="group relative overflow-hidden bg-surface-container-lowest p-8 rounded-[2rem] shadow-[0px_12px_32px_rgba(48,50,59,0.04)] border border-blue-100/10 hover:bg-white transition-all duration-300">
+<div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">schedule</span>
+</div>
+<div class="mb-6 w-14 h-14 rounded-2xl bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">timer</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-3">Daily Quizzes</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Short, high-intensity exercises designed to reinforce recent learning and maintain daily study streaks.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-label text-xs font-bold tracking-widest text-primary uppercase">15 Mins Avg.</span>
+<span class="bg-primary hover:bg-primary-dim text-white px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 transition-all">
+                            Start Now
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Previous Year Questions Card -->
+ <a href="pyq.html">
+<div class="group relative overflow-hidden bg-surface-container-lowest p-8 rounded-[2rem] shadow-[0px_12px_32px_rgba(48,50,59,0.04)] border border-blue-100/10 hover:bg-white transition-all duration-300">
+<div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+</div>
+<div class="mb-6 w-14 h-14 rounded-2xl bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl">auto_stories</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-3">Previous Year Questions</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Master exam patterns by solving authentic past papers from over a decade of historical academic data.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-label text-xs font-bold tracking-widest text-secondary uppercase">250+ Papers</span>
+<span class="bg-secondary-container text-secondary hover:bg-secondary-fixed-dim px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 transition-all">
+                            Browse Catalog
+                            <span class="material-symbols-outlined text-sm">filter_list</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Chapter-wise Unit Tests Card -->
+<div class="group relative overflow-hidden bg-surface-container-lowest p-8 rounded-[2rem] shadow-[0px_12px_32px_rgba(48,50,59,0.04)] border border-blue-100/10 hover:bg-white transition-all duration-300 md:col-span-2 xl:col-span-1">
+<div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">topic</span>
+</div>
+<div class="mb-6 w-14 h-14 rounded-2xl bg-tertiary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-3xl">account_tree</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-3">Chapter-wise Unit Tests</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Deep-dive assessments focusing on specific modules to ensure no knowledge gaps before final exams.</p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex -space-x-3">
+<img alt="avatar" class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="Student avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_oyQwCtrCimjjwlkgeRHDfyeBzPMLOmI6J3p7tdL8seDmbVFyKkvM33TF831i3ELUEUBmJPoybeivlmHPHnBrfKeYcoFLOz2A4MunBxb8KQLEKXMfUmREobHECNY4unLXd7cG6rOYGkAEhlfYh-5kzLf2sgZufA2sV7fWcFydRfWXTSbL5ML493ygdZdpiqj8hWvSb2c1S4Okyqht_FMsQSls2BnkTwtcqCiBa9BPj8GiUw_xxDIBpTgdkxM-qEciC3uFHjA9o1I"/>
+<img alt="avatar" class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="Student avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC64BHvzLVeyB9ZQuN5y1FYo1ivnu8_FGgABuo9NIIigoT3DGpEHmmZ4N758B6PGZg6RrAVdHfIA2ub4YDt6Az7Hi1vfCoT41iu8ne-6o3dS8YE4wwJr-PeiUmFCQQZRVeZ8w2fXhjiu4KuH6x3IzWXBamxZrC9QcY79K5aQ_BoGm6L2I7y2LE1-CV5M716GUHAX7NRTltQnBI3YE3UfqV44p43hNfcQ67xF19qBKS5_Xn1Tr19GnS50E6yBiEEhBg544_1j3fnIos"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">+12</div>
+</div>
+<button class="bg-primary hover:bg-primary-dim text-white px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 transition-all">
+                            Explore Units
+                        </button>
+</div>
+</div>
+</div>
+<!-- Recent Performance Section (Asymmetric Detail) -->
+<section class="mt-16 bg-surface-container-low rounded-[2.5rem] p-10 flex flex-col md:flex-row gap-12 items-center">
+<div class="flex-1">
+<h3 class="font-headline font-bold text-2xl mb-4">Study Pulse Overview</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-medium">Last Quiz Score</span>
+<span class="font-headline font-bold text-primary">92%</span>
+</div>
+<div class="w-full bg-secondary-container h-2.5 rounded-full">
+<div class="bg-primary h-2.5 rounded-full" style="width: 92%"></div>
+</div>
+<p class="text-sm text-on-surface-variant">Your accuracy in <span class="font-bold text-on-surface">Calculus II</span> has improved by 14% this week. Keep up the momentum!</p>
+</div>
+</div>
+<div class="w-full md:w-1/3 flex justify-center">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-tertiary-fixed-dim" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="110" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline font-black text-3xl text-on-surface">75%</span>
+<span class="text-[10px] font-label uppercase tracking-tighter text-on-surface-variant">Goal Met</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile & Persistent Assistant) -->
+<div class="fixed bottom-8 right-8 z-[100] flex gap-4 p-4 items-center bg-white/70 backdrop-blur-2xl rounded-3xl shadow-2xl border border-blue-200/15">
+<div class="flex items-center gap-6 px-4">
+<button class="flex flex-col items-center justify-center text-orange-600 hover:scale-105 transition-transform group">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-label text-[10px] font-bold tracking-widest uppercase mt-1">Study Pulse</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<button class="flex flex-col items-center justify-center text-slate-400 hover:text-orange-600 hover:scale-105 transition-transform group">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label text-[10px] font-bold tracking-widest uppercase mt-1">AI Assistant</span>
+</button>
+</div>
+</div>
+<!-- Mobile Bottom Nav (Visual Only) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-slate-100 flex justify-around p-4 z-50">
+<span class="material-symbols-outlined text-slate-400">dashboard</span>
+<span class="material-symbols-outlined text-slate-400">auto_stories</span>
+<span class="material-symbols-outlined text-blue-700" style="font-variation-settings: 'FILL' 1;">quiz</span>
+<span class="material-symbols-outlined text-slate-400">book_2</span>
+</div>
+</body></html>

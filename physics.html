@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Physics Syllabus | Academic Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#b0b1bc",
+                        "inverse-surface": "#0d0e12",
+                        "secondary-dim": "#3f5668",
+                        "on-surface-variant": "#5d5f68",
+                        "primary-dim": "#004bba",
+                        "secondary-container": "#cde5fc",
+                        "surface-dim": "#d9d9e4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#421e00",
+                        "surface-bright": "#faf8fe",
+                        "error-container": "#fa746f",
+                        "tertiary-container": "#f68a2f",
+                        "secondary": "#4b6274",
+                        "on-error-container": "#6e0a12",
+                        "tertiary": "#954b00",
+                        "surface-container-high": "#e7e7f1",
+                        "primary-fixed-dim": "#3873ef",
+                        "on-background": "#30323b",
+                        "on-primary": "#f9f8ff",
+                        "on-surface": "#30323b",
+                        "on-tertiary-fixed-variant": "#502500",
+                        "surface-container-low": "#f4f3fa",
+                        "inverse-primary": "#5b8cff",
+                        "outline": "#797a84",
+                        "surface-variant": "#e1e2ed",
+                        "on-secondary-container": "#3d5466",
+                        "primary": "#0256d2",
+                        "on-error": "#fff7f6",
+                        "background": "#faf8fe",
+                        "tertiary-fixed-dim": "#e57d21",
+                        "tertiary-dim": "#834100",
+                        "tertiary-fixed": "#f68a2f",
+                        "primary-fixed": "#4880fd",
+                        "on-secondary-fixed-variant": "#475e70",
+                        "error": "#a83836",
+                        "on-tertiary-fixed": "#0f0400",
+                        "surface": "#faf8fe",
+                        "on-tertiary": "#fff7f4",
+                        "primary-container": "#4880fd",
+                        "on-primary-container": "#000000",
+                        "on-primary-fixed": "#000000",
+                        "on-primary-fixed-variant": "#000a26",
+                        "surface-container": "#ededf6",
+                        "on-secondary-fixed": "#2b4253",
+                        "inverse-on-surface": "#9d9ca2",
+                        "secondary-fixed-dim": "#bfd7ed",
+                        "surface-tint": "#0256d2",
+                        "surface-container-highest": "#e1e2ed",
+                        "secondary-fixed": "#cde5fc",
+                        "error-dim": "#67040d",
+                        "on-secondary": "#f5f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #faf8fe;
+            font-family: 'Inter', sans-serif;
+            color: #30323b;
+        }
+        .glassmorphism {
+            backdrop-filter: blur(24px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex min-h-screen">
+<!-- NavigationDrawer (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 bg-slate-50 dark:bg-slate-900 h-screen w-64 rounded-r-3xl z-40 font-manrope tracking-tight">
+<div class="flex flex-col mb-10 px-2 py-4">
+<div class="text-xl font-bold text-blue-800 dark:text-blue-200">Academic Atelier</div>
+<div class="text-xs text-slate-500 font-medium">Premium Workspace</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 hover:translate-x-1 transition-transform duration-200" href="index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<!-- Active Navigation Logic: Notes & Videos is active for this screen -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 font-semibold rounded-xl shadow-sm hover:translate-x-1 transition-transform duration-200" href="notes.html">
+    
+<span class="material-symbols-outlined" data-icon="play_lesson">play_lesson</span>
+<span class="text-sm">Notes &amp; Videos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 hover:translate-x-1 transition-transform duration-200" href="tests.html">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="text-sm">Tests &amp; PYQs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span class="text-sm">Announcements</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-sm">Feedback</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-slate-100 dark:bg-slate-800/50 rounded-2xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-slate-200">
+<img alt="Student Profile" class="w-full h-full object-cover" data-alt="professional portrait of a young male student in a bright studio setting with a friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWyq2tPLoRsLGtJjTbG4hF4WbCW3E_OT2G39aQsBRO6F8vXLHOyty8hgiK-IzO24j3GI-73QSou1Rqzb3AswryYZuxhB7tFk6s0akwZHVsJM40QQH3tH4eWb60H9n5MTadskoOzKlgJ2U_9D7W6ZE9X4ZXPKiqzCfKxyl3SAOGTvFDCm2PsLx65SMtYwC3UluweINQK3cSbT5pHSoWdPpgCtnCp7-NHFyJd6wFSbVfA6JTnbot1RlBIfQikECAgdnGMYgGbeTftZc"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-900 dark:text-white">Scholar One</span>
+<span class="text-[10px] text-slate-500 uppercase tracking-wider">Pro Tier</span>
+</div>
+</div>
+</aside>
+<!-- Main Stage -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen bg-surface">
+<!-- TopAppBar (Shared Component) -->
+<header class="flex justify-between items-center w-full px-8 py-4 fixed top-0 left-64 right-0 z-30 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl no-border tonal-shift font-manrope font-bold text-2xl">
+<div class="flex items-center gap-4 text-blue-700 dark:text-blue-400">
+<span class="material-symbols-outlined text-3xl" data-icon="auto_awesome">auto_awesome</span>
+<span>Physics Syllabus</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-400 hover:text-blue-700 cursor-pointer transition-colors" data-icon="search">search</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container p-0.5">
+<img alt="Student Profile" class="w-full h-full rounded-full object-cover" data-alt="professional portrait of a young male student in a bright studio setting with a friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBelC2LeRy63lq_9jnRUZiO2mvsWP0uzckNxekY3locTKNqu056NtUAr8b2G4U9vas37qzxKyTnaWzrOwPHniPjvDYP2EHM5PMHCVGL7J95e4n9k5gEIITBB0_DzksX7Nph598x7cFrBe_evEA4XE8mhm9CLERey4KvmdyHWEBXs7CGCVdrWuIcAKlRuWI6ygOcWEK5emfppwYh5SRge6L-2uxQWRdW3UdN149P_gOj1DlTHoZJRTBNhHpUaC5v1CqjZTA-kTJ3rq0"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="mt-24 px-12 pb-24 max-w-5xl">
+<!-- Hero Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<span class="text-label text-[10px] font-bold uppercase tracking-widest text-primary mb-2 block">Total Modules</span>
+<div class="text-3xl font-headline font-extrabold">12 Chapters</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<span class="text-label text-[10px] font-bold uppercase tracking-widest text-tertiary mb-2 block">Watch Time</span>
+<div class="text-3xl font-headline font-extrabold">48.5 Hours</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<span class="text-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Notes Pages</span>
+<div class="text-3xl font-headline font-extrabold">1,240 Pages</div>
+</div>
+</div>
+<!-- Chapter List -->
+<div class="flex flex-col gap-6">
+<!-- Chapter 1 -->
+<section class="group">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-none border-0 transition-all hover:shadow-lg hover:shadow-blue-900/5">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-headline font-black text-xl">
+                                    01
+                                </div>
+<div>
+<h2 class="text-2xl font-headline font-bold text-on-surface">Kinematics</h2>
+<p class="text-on-surface-variant text-sm font-body">Motion in a straight line and plane, Projectiles.</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant py-1 px-3 bg-surface-container rounded-full">4 Videos</span>
+<span class="text-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant py-1 px-3 bg-surface-container rounded-full">2 Notes</span>
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Nested Resources -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-8 border-t border-outline-variant/15">
+<!-- Videos Column -->
+<div>
+<h3 class="text-xs font-bold uppercase tracking-widest text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="videocam">videocam</span>
+                                    Video Lectures
+                                </h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors group/item cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-primary group-hover/item:bg-primary group-hover/item:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div>
+<div class="text-sm font-semibold">1.1 Introduction to Vectors</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Duration: 42:15</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover/item:text-primary" data-icon="download">download</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors group/item cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-primary group-hover/item:bg-primary group-hover/item:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div>
+<div class="text-sm font-semibold">1.2 Motion in 2D Space</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Duration: 55:00</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover/item:text-primary" data-icon="download">download</span>
+</div>
+</div>
+</div>
+<!-- Notes Column -->
+<div>
+<h3 class="text-xs font-bold uppercase tracking-widest text-tertiary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+                                    Study Materials
+                                </h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors group/item cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-tertiary group-hover/item:bg-tertiary group-hover/item:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="article">article</span>
+</div>
+<div>
+<div class="text-sm font-semibold">Formula Sheet - Kinematics</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-tighter">12 Pages • PDF</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover/item:text-tertiary" data-icon="visibility">visibility</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors group/item cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-tertiary group-hover/item:bg-tertiary group-hover/item:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="article">article</span>
+</div>
+<div>
+<div class="text-sm font-semibold">Problem Set: Projectiles</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-tighter">08 Pages • PDF</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover/item:text-tertiary" data-icon="visibility">visibility</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Chapter 2 -->
+<section class="group">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-none border-0 transition-all hover:shadow-lg hover:shadow-blue-900/5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary font-headline font-black text-xl">
+                                    02
+                                </div>
+<div>
+<h2 class="text-2xl font-headline font-bold text-on-surface">Laws of Motion</h2>
+<p class="text-on-surface-variant text-sm font-body">Newton's Laws, Friction, and Circular Motion.</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant py-1 px-3 bg-surface-container rounded-full">6 Videos</span>
+<span class="text-label text-[10px] font-bold uppercase tracking-widest text-on-surface-variant py-1 px-3 bg-surface-container rounded-full">3 Notes</span>
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Chapter 3 (Closed style) -->
+<section class="group">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-none border-0 transition-all hover:shadow-lg hover:shadow-blue-900/5 opacity-60">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-xl bg-outline-variant/10 flex items-center justify-center text-outline-variant font-headline font-black text-xl">
+                                    03
+                                </div>
+<div>
+<h2 class="text-2xl font-headline font-bold text-on-surface">Work, Energy &amp; Power</h2>
+<p class="text-on-surface-variant text-sm font-body">Conservative forces, Kinetic and Potential Energy.</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline-variant" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Study Pulse / Integrated AI Chatbox (Bottom Right) -->
+<div class="fixed bottom-8 right-8 z-50 flex flex-col items-end gap-4">
+<!-- AI Chatbox -->
+<div class="w-80 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl shadow-xl shadow-blue-900/10 p-4 border border-outline-variant/15 flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-outline-variant/10 pb-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<div class="text-sm font-bold font-headline">Study Assistant</div>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-pulse"></span>
+<span class="text-[10px] text-on-surface-variant font-semibold uppercase tracking-wider">Ready to help</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="close">close</span>
+</div>
+<div class="h-48 overflow-y-auto space-y-3 pr-2 scrollbar-thin">
+<div class="bg-surface-container-low p-3 rounded-xl rounded-tl-none text-xs text-on-surface leading-relaxed">
+                    Hello Scholar! Struggling with Kinematics formulas? I can generate a quick summary for you.
+                </div>
+<div class="bg-primary/5 p-3 rounded-xl rounded-tr-none ml-6 text-xs text-on-surface leading-relaxed border border-primary/10">
+                    Yes, could you explain the 2nd equation of motion?
+                </div>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 rounded-xl px-4 py-3 text-xs focus:ring-2 focus:ring-primary/20 placeholder:text-outline-variant" placeholder="Ask anything about Physics..." type="text"/>
+<button class="absolute right-2 top-1.5 bg-primary text-white p-1.5 rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+</button>
+</div>
+</div>
+<!-- Floating Action Component (Study Pulse) -->
+<div class="fixed bottom-6 left-6 z-50 flex flex-col gap-4 items-center">
+<div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md w-16 h-32 rounded-full shadow-xl shadow-blue-900/10 flex flex-col items-center justify-around py-4">
+<div class="bg-orange-100 dark:bg-orange-900/30 text-orange-700 rounded-full p-3 hover:scale-110 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="text-slate-400 p-3 hover:scale-110 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help_center">help_center</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>

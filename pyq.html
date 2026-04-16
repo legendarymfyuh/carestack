@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#f9f8ff",
+                    "tertiary-fixed-dim": "#e57d21",
+                    "on-tertiary": "#fff7f4",
+                    "on-primary-fixed-variant": "#000a26",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#cde5fc",
+                    "primary-dim": "#004bba",
+                    "inverse-surface": "#0d0e12",
+                    "on-tertiary-fixed-variant": "#502500",
+                    "surface-container": "#ededf6",
+                    "surface-variant": "#e1e2ed",
+                    "on-surface-variant": "#5d5f68",
+                    "on-background": "#30323b",
+                    "on-error": "#fff7f6",
+                    "surface-tint": "#0256d2",
+                    "on-primary-container": "#000000",
+                    "background": "#faf8fe",
+                    "outline-variant": "#b0b1bc",
+                    "inverse-on-surface": "#9d9ca2",
+                    "on-secondary-fixed": "#2b4253",
+                    "error-container": "#fa746f",
+                    "on-tertiary-fixed": "#0f0400",
+                    "on-secondary-fixed-variant": "#475e70",
+                    "secondary": "#4b6274",
+                    "surface-container-highest": "#e1e2ed",
+                    "tertiary-fixed": "#f68a2f",
+                    "primary-fixed-dim": "#3873ef",
+                    "outline": "#797a84",
+                    "on-secondary": "#f5f9ff",
+                    "error-dim": "#67040d",
+                    "tertiary": "#954b00",
+                    "secondary-dim": "#3f5668",
+                    "secondary-fixed-dim": "#bfd7ed",
+                    "on-surface": "#30323b",
+                    "inverse-primary": "#5b8cff",
+                    "surface-container-high": "#e7e7f1",
+                    "error": "#a83836",
+                    "surface-bright": "#faf8fe",
+                    "tertiary-dim": "#834100",
+                    "on-tertiary-container": "#421e00",
+                    "on-surface-low": "#f4f3fa",
+                    "on-error-container": "#6e0a12",
+                    "on-primary-fixed": "#000000",
+                    "surface-dim": "#d9d9e4",
+                    "tertiary-container": "#f68a2f",
+                    "primary-fixed": "#4880fd",
+                    "primary": "#0256d2",
+                    "surface": "#faf8fe",
+                    "primary-container": "#4880fd",
+                    "secondary-container": "#cde5fc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #faf8fe;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-header {
+            background: rgba(250, 248, 254, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .tonal-transition {
+            transition: background-color 0.3s ease;
+        }
+        .ghost-border {
+            border: 1px solid rgba(176, 177, 188, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 py-4 bg-[#faf8fe]/70 backdrop-blur-xl shadow-[0px_12px_32px_rgba(48,50,59,0.06)]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-700">menu</span>
+<h1 class="font-headline font-extrabold text-2xl tracking-tighter text-blue-700">Academic Atelier</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-slate-500 font-medium hover:text-blue-700 transition-colors" href="#">Dashboard</a>
+<a class="text-blue-800 font-semibold" href="tests.html">Courses</a>
+<a class="text-slate-500 font-medium hover:text-blue-700 transition-colors" href="#">Assessments</a>
+</nav>
+<div class="h-10 w-10 rounded-full overflow-hidden ring-2 ring-blue-100">
+<img alt="Student Profile Avatar" data-alt="Portrait of a focused young student with a scholarly and professional look, soft library lighting in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtDj4FI42jkK9oCwfe-gkHwBIPnNuJqMlSp_9hN2UfgfH0Whi6g2ylB_PwJXbYySv_4eMHAHE0H-UmXq09KUdc3DfXCUMTO6z6JoYx5BKqMtc73bNxBtvwgmGchCCrM6uc8o1tGAjHCKt2tzGegIXhtJcpfxCrX3nLAnhwrq06MXqqqaOWaVI81CjAJm8tVH03EDvFnYOXKOD4lJYY2ju9v5y29ePz4fWCKvu9x5iQtFH0LOXTlWMU6wcgNl7-Jy799vwPTKasQVU"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-0 h-full w-72 bg-[#f4f3fa] flex flex-col p-6 z-40 hidden lg:flex">
+<div class="mt-20 mb-10 px-2">
+<div class="flex items-center gap-4 p-4 rounded-3xl bg-white shadow-sm">
+<div class="h-12 w-12 rounded-2xl bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-700" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface">Julian Reed</p>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-bold">GPA: 3.9</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-[#e7e7f1] hover:text-blue-600 rounded-xl transition-all group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-white text-blue-700 rounded-xl font-bold shadow-sm group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="text-sm font-medium tracking-wide uppercase">Courses</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-[#e7e7f1] hover:text-blue-600 rounded-xl transition-all group" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="text-sm font-medium tracking-wide uppercase">Assessments</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-[#e7e7f1] hover:text-blue-600 rounded-xl transition-all group" href="#">
+<span class="material-symbols-outlined">book_2</span>
+<span class="text-sm font-medium tracking-wide uppercase">Library</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-600 hover:bg-[#e7e7f1] hover:text-blue-600 rounded-xl transition-all mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium tracking-wide uppercase">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Stage -->
+<main class="lg:ml-72 pt-28 pb-20 px-8 max-w-7xl mx-auto min-h-screen">
+<!-- Header Section -->
+<section class="mb-12">
+<nav class="flex items-center gap-2 text-xs text-slate-400 font-bold tracking-widest uppercase mb-4">
+<span>Library</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-blue-700">Previous Year Questions</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline font-extrabold text-4xl text-on-surface tracking-tight mb-2">Previous Year Questions</h2>
+<p class="text-slate-500 max-w-xl text-lg">Access a curated archive of previous examination papers to refine your exam technique and master core concepts.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-highest text-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Filter Archive
+                    </button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg shadow-blue-200 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-lg">download_for_offline</span>
+                        Download All
+                    </button>
+</div>
+</div>
+</section>
+<!-- Subject Tabs -->
+<section class="mb-10">
+<div class="flex gap-2 p-1.5 bg-surface-container-low rounded-2xl w-fit">
+<button class="px-8 py-3 bg-white text-blue-700 rounded-xl font-bold shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">science</span>
+                    Physics
+                </button>
+<button class="px-8 py-3 text-slate-500 hover:text-blue-700 font-bold rounded-xl transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">functions</span>
+                    Math
+                </button>
+<button class="px-8 py-3 text-slate-500 hover:text-blue-700 font-bold rounded-xl transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">experiment</span>
+                    Chemistry
+                </button>
+</div>
+</section>
+<!-- Bento Grid of Years & Papers -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Primary Papers for 2025 -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-headline font-bold text-xl text-on-surface flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-orange-500"></span>
+                        Academic Year 2025
+                    </h3>
+<span class="text-xs font-bold text-slate-400 tracking-widest uppercase">Latest Updates</span>
+</div>
+<!-- Paper Card -->
+<div class="bg-white rounded-3xl p-8 shadow-[0px_12px_32px_rgba(48,50,59,0.06)] hover:scale-[1.005] transition-transform flex flex-col md:flex-row gap-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-blue-50/50 rounded-bl-[4rem] -mr-8 -mt-8 transition-all group-hover:bg-blue-100/50"></div>
+<div class="h-40 w-40 rounded-2xl overflow-hidden flex-shrink-0 relative">
+<img alt="Physics illustration" class="h-full w-full object-cover" data-alt="High-contrast 3D visualization of quantum particles in motion, deep blue and orange light streaks, scholarly and futuristic feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTJGG4xptlRQE3-k4HlUcbPUC6pGMMfAmmly31RgNS4pZ5GQYeO7jBJmM_hNlo5pJj_9Zstp8KrsSFoA5boXk1riWMWevHF_WAWE7sbsIeIZVyZGNGmYhN_WLBzNhHqmSxVDrSuVZhWqL0YVlcdYrAz4FJaR6n3akdyFI3KPsJcjSNQXRAKS9Vn_wRiMgdA4sAgng0l5Idg9QWs3y8PYJXSVaWlcyvYxOT9jm2PWVOQsD81vuzIgTcRrXfAPQE5VAJtIyMx3OmsRo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent flex items-end p-4">
+<span class="text-white text-xs font-bold tracking-widest">ADVANCED</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-headline font-extrabold text-2xl text-on-surface mb-1">Mechanics &amp; Thermodynamics</h4>
+<p class="text-slate-500 text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                                    Published: Jan 12, 2025
+                                </p>
+</div>
+</div>
+<p class="text-slate-600 mb-6 leading-relaxed">A comprehensive collection covering rotational dynamics, fluid mechanics, and the laws of thermodynamics from the first semester assessments.</p>
+<div class="flex flex-wrap gap-3">
+<button class="bg-blue-700 text-white px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-blue-800 transition-colors">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                                Practice Now
+                            </button>
+<button class="ghost-border bg-transparent text-slate-700 px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                                PDF Document
+                            </button>
+</div>
+</div>
+</div>
+<!-- Another Paper Card (Asymmetric Layout) -->
+<div class="bg-white rounded-3xl p-8 shadow-[0px_12px_32px_rgba(48,50,59,0.06)] hover:scale-[1.005] transition-transform flex flex-col md:flex-row-reverse gap-8 relative overflow-hidden group">
+<div class="h-40 w-40 rounded-2xl overflow-hidden flex-shrink-0">
+<img alt="Electromagnetism" class="h-full w-full object-cover" data-alt="Satellite view of Earth's atmosphere with electric blue glowing patterns, representational of electromagnetic field theories" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhBeYKZ1AuQVSHQdyu3evz46jjZvQdi9oh4eQY-fvSxFeVqZXN2jaQtAJcc-rNgGvltlIhPCqsphn9XO91x3HKvRcHPfOsZRbuR6ouuwaTmyREyZuXM6LzNMJr-dD75I3o_nOFTgSE4LM0QgxIRofE_DI2DHtiyqzBOAYVhyCm7qn3o4yLht1yi6-dV_VX12t-chHZXOAljSLedLlA7oFMFg4qD8pajnCY870OzPay8SHYp6u9PDx-X8lDYvvzAKLwKRKeV8ZNIkw"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-headline font-extrabold text-2xl text-on-surface mb-1">Electromagnetism &amp; Waves</h4>
+<p class="text-slate-500 text-sm flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                            Published: Feb 05, 2025
+                        </p>
+<p class="text-slate-600 mb-6 leading-relaxed">Focusing on Maxwell's equations, wave propagation, and electromagnetic induction. Includes 50+ MCQ and subjective structured questions.</p>
+<div class="flex flex-wrap gap-3">
+<button class="bg-blue-700 text-white px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-blue-800 transition-colors">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                                Practice Now
+                            </button>
+<button class="ghost-border bg-transparent text-slate-700 px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                                PDF Document
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Quick Browse Sidebar -->
+<div class="md:col-span-4 flex flex-col gap-8">
+<!-- Archived Years Accordion List -->
+<div class="bg-surface-container-low rounded-3xl p-6">
+<h3 class="font-headline font-bold text-lg text-on-surface mb-6 px-2">Browse Archive</h3>
+<div class="flex flex-col gap-3">
+<!-- Year Item -->
+<div class="group">
+<button class="w-full flex items-center justify-between p-4 bg-white rounded-2xl shadow-sm hover:ring-2 hover:ring-blue-100 transition-all">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold">24</div>
+<span class="font-bold text-on-surface">Year 2024</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-blue-700 transition-colors">expand_more</span>
+</button>
+</div>
+<!-- Year Item -->
+<div class="group">
+<button class="w-full flex items-center justify-between p-4 bg-white rounded-2xl shadow-sm hover:ring-2 hover:ring-blue-100 transition-all">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center font-bold">23</div>
+<span class="font-bold text-on-surface">Year 2023</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-orange-700 transition-colors">expand_more</span>
+</button>
+</div>
+<!-- Year Item -->
+<div class="group">
+<button class="w-full flex items-center justify-between p-4 bg-white rounded-2xl shadow-sm hover:ring-2 hover:ring-blue-100 transition-all">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center font-bold">22</div>
+<span class="font-bold text-on-surface text-slate-500">Year 2022</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">lock</span>
+</button>
+</div>
+</div>
+<div class="mt-8 p-4 bg-blue-700/5 rounded-2xl border border-blue-100/30">
+<p class="text-xs font-bold text-blue-700 uppercase tracking-widest mb-2">Study Pro Tip</p>
+<p class="text-sm text-slate-600 leading-relaxed">Solving papers from the last 3 years increases your chance of identifying repeated patterns by 65%.</p>
+</div>
+</div>
+<!-- Study Stats Card -->
+<div class="bg-gradient-to-br from-slate-900 to-blue-900 rounded-3xl p-8 text-white relative overflow-hidden">
+<div class="absolute top-0 right-0 opacity-10">
+<span class="material-symbols-outlined text-9xl">analytics</span>
+</div>
+<p class="text-xs font-bold tracking-widest uppercase text-blue-300 mb-6">Your Progress</p>
+<div class="flex flex-col gap-6 relative z-10">
+<div>
+<div class="flex justify-between text-sm font-bold mb-2">
+<span>Papers Solved</span>
+<span>12/45</span>
+</div>
+<div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-blue-400 rounded-full" style="width: 27%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white/5 rounded-2xl p-4">
+<p class="text-2xl font-headline font-bold">84%</p>
+<p class="text-[10px] uppercase font-bold text-slate-400">Avg Score</p>
+</div>
+<div class="bg-white/5 rounded-2xl p-4">
+<p class="text-2xl font-headline font-bold">18h</p>
+<p class="text-[10px] uppercase font-bold text-slate-400">Total Practice</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile & Quick Actions) -->
+<div class="fixed bottom-8 right-8 z-[100] flex gap-4 p-4 items-center bg-white/70 backdrop-blur-2xl rounded-3xl shadow-2xl shadow-blue-200/50 border border-blue-100/20">
+<button class="flex flex-col items-center justify-center text-orange-600 hover:scale-105 transition-transform group">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-['Inter'] text-[10px] font-bold tracking-widest uppercase">Study Pulse</span>
+</button>
+<div class="w-px h-8 bg-slate-200"></div>
+<button class="flex flex-col items-center justify-center text-slate-400 hover:text-orange-600 transition-colors group">
+<span class="material-symbols-outlined text-2xl">psychology</span>
+<span class="font-['Inter'] text-[10px] font-bold tracking-widest uppercase">AI Assistant</span>
+</button>
+</div>
+<!-- Mobile Bottom Tab Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-slate-100 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">HOME</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-blue-700">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="text-[10px] font-bold">COURSES</span>
+</button>
+<button class="bg-blue-700 h-12 w-12 rounded-full flex items-center justify-center text-white -mt-10 shadow-lg shadow-blue-200">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">book_2</span>
+<span class="text-[10px] font-bold">LIBRARY</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">PROFILE</span>
+</button>
+</nav>
+</body></html>

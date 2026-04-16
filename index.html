@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Academic Atelier - Student Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#e57d21",
+                    "on-background": "#30323b",
+                    "on-primary": "#f9f8ff",
+                    "on-secondary-fixed": "#2b4253",
+                    "inverse-primary": "#5b8cff",
+                    "background": "#faf8fe",
+                    "on-secondary": "#f5f9ff",
+                    "on-error-container": "#6e0a12",
+                    "secondary-container": "#cde5fc",
+                    "secondary-fixed-dim": "#bfd7ed",
+                    "on-error": "#fff7f6",
+                    "on-tertiary": "#fff7f4",
+                    "primary-fixed": "#4880fd",
+                    "surface-bright": "#faf8fe",
+                    "secondary": "#4b6274",
+                    "secondary-dim": "#3f5668",
+                    "primary-dim": "#004bba",
+                    "tertiary-container": "#f68a2f",
+                    "surface-tint": "#0256d2",
+                    "on-primary-container": "#000000",
+                    "surface": "#faf8fe",
+                    "on-secondary-fixed-variant": "#475e70",
+                    "on-secondary-container": "#3d5466",
+                    "primary": "#0256d2",
+                    "on-tertiary-fixed-variant": "#502500",
+                    "on-tertiary-fixed": "#0f0400",
+                    "tertiary": "#954b00",
+                    "surface-container-low": "#f4f3fa",
+                    "surface-container-highest": "#e1e2ed",
+                    "error-dim": "#67040d",
+                    "inverse-on-surface": "#9d9ca2",
+                    "primary-fixed-dim": "#3873ef",
+                    "error-container": "#fa746f",
+                    "on-surface": "#30323b",
+                    "outline": "#797a84",
+                    "on-tertiary-container": "#421e00",
+                    "tertiary-dim": "#834100",
+                    "secondary-fixed": "#cde5fc",
+                    "tertiary-fixed": "#f68a2f",
+                    "surface-variant": "#e1e2ed",
+                    "surface-container": "#ededf6",
+                    "inverse-surface": "#0d0e12",
+                    "outline-variant": "#b0b1bc",
+                    "on-primary-fixed": "#000000",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e7e7f1",
+                    "on-primary-fixed-variant": "#000a26",
+                    "on-surface-variant": "#5d5f68",
+                    "primary-container": "#4880fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Sidebar Navigation (Drawer) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 bg-slate-50 dark:bg-slate-900 h-screen w-64 rounded-r-3xl z-40 transition-all ease-out duration-300 font-manrope tracking-tight shadow-none border-r border-outline-variant/10">
+<div class="flex items-center gap-3 px-3 py-6 mb-8">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-blue-800 dark:text-blue-200">Academic Atelier</h1>
+<p class="text-xs font-medium text-slate-400 tracking-wider">PREMIUM WORKSPACE</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Dashboard Active -->
+<a class="flex items-center gap-4 px-4 py-3 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 font-semibold rounded-xl shadow-sm hover:translate-x-1 transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 rounded-xl hover:translate-x-1 transition-transform duration-200" href="notes.html">
+<span class="material-symbols-outlined" data-icon="play_lesson">play_lesson</span>
+<span>Notes &amp; Videos</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 rounded-xl hover:translate-x-1 transition-transform duration-200" href="tests.html">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span>Tests &amp; PYQs</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span>Announcements</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/80 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span>Feedback</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a focused student in a minimalist library setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmT9E_JL1gGHh6DBq_IjaIx2CvvV6OWVdj3QrFrO141dMBMCNhFlbpxuPdv8j5ByjP5Ui6ubagVjs2H65Y8lTscXXuOSyaxrEBkvYXUmQyfLqVHZK3ohAySsN13F_xEdocBOUJx4aU5fi9oMknTM2-vEkJr6eQxIljE8f8v0DQJ45U-D2iqGZiA1T-aIDuLkMa51GnjFyZNqBwvSSYus9-ykCQMsyS5azxYlotzLdGX0TIU9dHISo-8R8IzAXB0bXwnW8w_dG9eSE"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold truncate">Student Profile</p>
+<p class="text-xs text-slate-500 truncate">Academic Atelier</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="settings">settings</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Stage -->
+<main class="ml-64 h-screen overflow-y-auto no-scrollbar bg-surface relative flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 py-6 sticky top-0 z-30 bg-white/70 backdrop-blur-xl transition-all no-border tonal-shift">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-blue-50 text-blue-700 rounded-lg">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h2 class="font-manrope font-bold text-2xl text-on-surface">Good Morning, Scholar</h2>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-white shadow-sm overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up avatar of a graduate student in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDolsChQqcWFoyRHCryReBPoY4IQV-yaBXH8iOdMXByLttXhM7anPGZwMOkZuHlk0DN3x_EPUsXhm-q_sdxILEJeaC2yn79JDXVhxMcp2WTMLq8gGpqFRsgxFg-bqnSxDQLhE9-CrJ6LSSL6Qks3lwV58TfVbl8XCAc7-p2jxMqbr5ONldsnKyEz4GRdraFKQWLGCPceZYdQ00QcA9RYrSymmJStjAimhSODmcn-jH_Jg3B-0wD36ydotgfDnv6tNnWEs0n4WMKh1E"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="px-8 pb-32 pt-4 max-w-6xl w-full mx-auto space-y-8">
+<!-- Learning Bento Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Progress Chart Card (Large) -->
+<div class="col-span-12 lg:col-span-8 p-8 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col">
+<div class="w-full flex justify-between items-start mb-8">
+<div>
+<h3 class="text-xl font-headline font-bold text-on-surface">Curriculum Progress</h3>
+<p class="text-sm text-on-surface-variant">Your journey through Module 4: Advanced Theory</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary-container/20 text-primary text-xs font-bold rounded-full">ACTIVE SESSION</span>
+</div>
+</div>
+<div class="flex flex-col items-center mb-10">
+<div class="relative w-64 h-64 flex items-center justify-center">
+<!-- Simulated Pie/Donut Chart using SVG -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background Track -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#f4f3fa" stroke-width="12"></circle>
+<!-- Remaining (Tertiary) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#e1e2ed" stroke-dasharray="251.2" stroke-dashoffset="0" stroke-width="12"></circle>
+<!-- Notes (Secondary) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#cde5fc" stroke-dasharray="251.2" stroke-dashoffset="100" stroke-width="12"></circle>
+<!-- Videos (Primary) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#0256d2" stroke-dasharray="251.2" stroke-dashoffset="180" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-4xl font-headline font-extrabold text-primary">68%</span>
+<span class="text-xs font-bold text-on-surface-variant tracking-widest uppercase">COMPLETE</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="mt-8 grid grid-cols-3 gap-8 w-full max-w-md">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">42%</span>
+<span class="text-[10px] text-on-surface-variant font-label uppercase">Videos</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">26%</span>
+<span class="text-[10px] text-on-surface-variant font-label uppercase">Notes</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">32%</span>
+<span class="text-[10px] text-on-surface-variant font-label uppercase">Remaining</span>
+</div>
+</div>
+</div>
+</div>
+<!-- New Sub-sections: Added for the edit request -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-outline-variant/10">
+<!-- Next Videos to Watch -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Next Videos to Watch</h4>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="play_circle">play_circle</span>
+</div>
+<div class="space-y-3">
+<div class="group flex items-center gap-4 p-3 bg-surface-container-low rounded-2xl hover:bg-primary/5 transition-colors cursor-pointer">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="play_arrow">play_arrow</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate">Synaptic Pruning Basics</p>
+<p class="text-[11px] text-on-surface-variant font-medium">12:45 • Neuroplasticity</p>
+</div>
+</div>
+<div class="group flex items-center gap-4 p-3 bg-surface-container-low rounded-2xl hover:bg-primary/5 transition-colors cursor-pointer">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="play_arrow">play_arrow</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate">LTP in Adult Learning</p>
+<p class="text-[11px] text-on-surface-variant font-medium">08:20 • Neuroplasticity</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Tests -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Upcoming Tests</h4>
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="timer">timer</span>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-2xl border border-transparent hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-sm font-bold">Physics Quiz 3</p>
+<p class="text-[11px] text-on-surface-variant">Est: 20 Minutes</p>
+</div>
+<a class="text-[10px] font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-full hover:bg-primary hover:text-white transition-colors" href="#">TAKE TEST</a>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-2xl border border-transparent hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold">Module 4 Recap</p>
+<p class="text-[11px] text-on-surface-variant">Est: 15 Minutes</p>
+</div>
+<a class="text-[10px] font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-full hover:bg-primary hover:text-white transition-colors" href="#">TAKE TEST</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Learning Streak, Summary & Leaderboard -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<!-- Streak Card -->
+<div class="p-6 rounded-3xl bg-gradient-to-br from-tertiary to-tertiary-container text-on-tertiary shadow-xl shadow-tertiary/10 relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-center mb-4">
+<span class="material-symbols-outlined text-3xl" data-icon="local_fire_department" data-weight="fill">local_fire_department</span>
+<span class="text-xs font-bold opacity-80 uppercase tracking-widest">Learning Streak</span>
+</div>
+<h3 class="text-3xl font-headline font-extrabold mb-1">12 Days</h3>
+<p class="text-sm opacity-90">Keep it up! You're in the top 5% this week.</p>
+</div>
+<!-- Decorative background element -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500"></div>
+</div>
+<!-- Leaderboard Card -->
+<div class="p-6 rounded-3xl bg-white border border-outline-variant/10 shadow-sm space-y-4">
+<div class="flex justify-between items-center">
+<h4 class="font-headline font-bold text-on-surface">Leaderboard</h4>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full uppercase">Global</span>
+</div>
+<div class="space-y-3">
+<!-- Rank 1 -->
+<div class="flex items-center gap-3">
+<span class="w-5 text-xs font-bold text-tertiary">1</span>
+<img alt="User Avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE2mDMs7UPir_k_zkDZrC1i4TYETgQd8HGE1tPUll4T1oIjT0Y_inoRnOK2Zoy6amHWi01qN3NqAEyQVj66gtPg7VI2hSk9iBSXfncMdIPw2c_c1ks6mQOZFh7aBeosiBXQjQiZ_ng7XOy7wViZNV1UrHYNqT_xLGBV3mfIeI770rAVtIFUtjVRECS5rv-hEsj9x4Tw7FTM_JncZDONOEZBHHzq4EohDOvq-7DD7ZA-tygv5u90M66GDQRlcv-R4qtCtw6uAVyWLg"/>
+<span class="text-xs font-semibold flex-1">Alex Rivers</span>
+<span class="text-xs font-bold text-on-surface-variant">2,480 XP</span>
+</div>
+<!-- Rank 2 (Current User Highlight) -->
+<div class="flex items-center gap-3 bg-primary-container/20 -mx-2 px-2 py-1.5 rounded-xl">
+<span class="w-5 text-xs font-bold text-primary">2</span>
+<img alt="Your Avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDolsChQqcWFoyRHCryReBPoY4IQV-yaBXH8iOdMXByLttXhM7anPGZwMOkZuHlk0DN3x_EPUsXhm-q_sdxILEJeaC2yn79JDXVhxMcp2WTMLq8gGpqFRsgxFg-bqnSxDQLhE9-CrJ6LSSL6Qks3lwV58TfVbl8XCAc7-p2jxMqbr5ONldsnKyEz4GRdraFKQWLGCPceZYdQ00QcA9RYrSymmJStjAimhSODmcn-jH_Jg3B-0wD36ydotgfDnv6tNnWEs0n4WMKh1E"/>
+<span class="text-xs font-bold text-primary flex-1">You</span>
+<span class="text-xs font-bold text-primary">2,150 XP</span>
+</div>
+<!-- Rank 3 -->
+<div class="flex items-center gap-3">
+<span class="w-5 text-xs font-bold text-on-surface-variant">3</span>
+<img alt="User Avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYOai5ySiGSiHZFbyRdJ0p8nUAf8C3AvozSiznELj9Ee3iTQK5tU7dF2_aPXH7Qom5pOpJqoT64dV2uPoDTWoVUATl4hxWBUtPgoL_1-vm3ACSDw8Vv599HWSzROyfYgjdsSNPBHxHcvjN2v1bGoQco064Q6zZDqNTnwxlgfiOWDPTETk9-eLf14TawxPBqTk0xFRIzU3PGv8ucFrwA9XiHf2i-2O8pgB4Ei7BfZAP7tCvsewGTMbJdXX0OxsnH6g14Bu1BAgqswA"/>
+<span class="text-xs font-semibold flex-1">Maya Chen</span>
+<span class="text-xs font-bold text-on-surface-variant">1,920 XP</span>
+</div>
+<!-- Rank 4 -->
+<div class="flex items-center gap-3">
+<span class="w-5 text-xs font-bold text-on-surface-variant">4</span>
+<img alt="User Avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN9cPJu8PSNR6QjqTTDitl2LySP2dRYmqPTM6CEM9xkNKaWJ-spUKT8tZdrek7PArd6dcXICIx2pK2-ZiHE5EzoWS973lMIyU09Pv3mjxM6NZHNmMsTrz_vxvl6nu9Ny-TLUjhuyUW-OUOTcPf26mOoPQIp8idxYHfhwhlMWO6fANL6MsDRcnHZIIBnlKHHJffCrMpg-qdvKWodVmJIfPHKf-ICr1ZvAjQ7kYEQNpiLkudvyuIA0eqW7XlXhzr4m1jCcRv7v0FKHQ"/>
+<span class="text-xs font-semibold flex-1">Leo Thorne</span>
+<span class="text-xs font-bold text-on-surface-variant">1,850 XP</span>
+</div>
+<!-- Rank 5 -->
+<div class="flex items-center gap-3">
+<span class="w-5 text-xs font-bold text-on-surface-variant">5</span>
+<img alt="User Avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVcZhuwMWwk5zWTZoDXR6lqNPlPGQlI76hQ4nrObe_UFrOp_Soh9NhhGVhk2_aahtLLeYJLroSP85b6k6ObSp_6eEEkIb-_iU1O3d-xdS1scPuup509Bfjd3ygHRtyGA_xMaVt71ipSKwDKVvmCYDVipX7YDHgTOuHO2NYIFg4LszLxxSLDQBqZrB5Wr8-gwqzMc8n6uyIxS9Q2bcehqG5qVSxUL6lGgEM2876Ar7qHzJmPyrX6fqomLTZ0p3AFAev6X9b-ycwFHo"/>
+<span class="text-xs font-semibold flex-1">Sarah Kim</span>
+<span class="text-xs font-bold text-on-surface-variant">1,700 XP</span>
+</div>
+</div>
+</div>
+<!-- Summary Stats Card -->
+<div class="flex-1 p-6 rounded-3xl bg-white border border-outline-variant/10 shadow-sm space-y-6">
+<h4 class="font-headline font-bold text-on-surface">Weekly Summary</h4>
+<div class="space-y-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-end mb-1">
+<span class="text-xs font-bold text-on-surface-variant">STUDY TIME</span>
+<span class="text-sm font-bold">18.5h / 25h</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 74%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="done_all">done_all</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-end mb-1">
+<span class="text-xs font-bold text-on-surface-variant">QUIZZES PASSED</span>
+<span class="text-sm font-bold">12 / 15</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 80%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="collections_bookmark">collections_bookmark</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-end mb-1">
+<span class="text-xs font-bold text-on-surface-variant">RESOURCES READ</span>
+<span class="text-sm font-bold">48 / 60</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 80%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Section: Upcoming Milestones -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h3 class="text-xl font-headline font-bold">Upcoming Milestones</h3>
+<a class="text-primary text-sm font-bold hover:underline" href="#">View Calendar</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Milestone 1 -->
+<div class="p-6 rounded-3xl bg-surface-container-low hover:bg-white transition-colors duration-300 border border-transparent hover:border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-widest">In 2 Days</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-2">Final Quiz: Cognitive Psych</h4>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mb-6">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span>10:30 AM • 45 Minutes</span>
+</div>
+<button class="w-full py-3 bg-white border border-outline-variant/20 rounded-xl font-bold text-primary hover:bg-primary hover:text-white transition-all duration-300">Prepare Now</button>
+</div>
+<!-- Milestone 2 -->
+<div class="p-6 rounded-3xl bg-surface-container-low hover:bg-white transition-colors duration-300 border border-transparent hover:border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-error-container/20 text-error text-[10px] font-bold rounded-full uppercase tracking-widest">Tomorrow</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-2">Module 4 Synthesis Paper</h4>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mb-6">
+<span class="material-symbols-outlined text-sm" data-icon="upload_file">upload_file</span>
+<span>Submission • 1,500 Words</span>
+</div>
+<button class="w-full py-3 bg-white border border-outline-variant/20 rounded-xl font-bold text-primary hover:bg-primary hover:text-white transition-all duration-300">Resume Draft</button>
+</div>
+<!-- Milestone 3 -->
+<div class="p-6 rounded-3xl bg-surface-container-low hover:bg-white transition-colors duration-300 border border-transparent hover:border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-widest">Friday</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-2">Group Workshop</h4>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mb-6">
+<span class="material-symbols-outlined text-sm" data-icon="groups">groups</span>
+<span>Zoom Link • Academic Atelier Room</span>
+</div>
+<button class="w-full py-3 bg-white border border-outline-variant/20 rounded-xl font-bold text-primary hover:bg-primary hover:text-white transition-all duration-300">Join Room</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Signature Component: Floating Help & Controls -->
+<div class="fixed bottom-6 left-[18rem] z-50 flex flex-col gap-4 items-center">
+<div class="flex flex-col gap-3 bg-white/80 backdrop-blur-md p-2 rounded-full shadow-xl shadow-blue-900/10">
+<button class="p-3 text-slate-400 hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="help_center">help_center</span>
+</button>
+</div>
+</div>
+<!-- AI Study Assistant Chatbox Overlay -->
+<div class="fixed bottom-6 right-8 z-50 flex flex-col w-72" id="ai-chatbox">
+<!-- Chat Window -->
+<div class="bg-white rounded-3xl shadow-sm overflow-hidden border border-outline-variant/10 flex flex-col h-[380px]" id="ai-chat-window">
+<!-- Chat Header -->
+<div class="border-b border-outline-variant/10 flex items-center justify-between p-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface leading-tight text-sm">AI Study Guide</p>
+<p class="text-[9px] font-label text-on-surface-variant uppercase tracking-widest">Active Now</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<button class="p-1 hover:bg-surface-container rounded-full" id="ai-chat-minimize-btn" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="remove">remove</span>
+</button>
+<button class="p-1 hover:bg-surface-container rounded-full" id="ai-chat-close-btn" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Message Area -->
+<div class="flex-1 p-3 overflow-y-auto space-y-3 no-scrollbar" id="ai-chat-messages">
+<div class="flex gap-2 hidden" id="ai-chat-typing">
+<div class="w-6 h-6 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl rounded-tl-none text-[11px] leading-relaxed max-w-[85%] p-2">
+                            Hello! I noticed you've finished 68% of your module. Would you like a quick summary of the remaining 32%?
+                        </div>
+</div>
+<div class="flex flex-row-reverse gap-2">
+<div class="bg-primary text-white rounded-2xl rounded-tr-none text-[11px] leading-relaxed max-w-[85%] p-2">
+                            Yes please, specifically the part about 'Neuroplasticity in Adult Learning'.
+                        </div>
+</div>
+<div class="flex gap-2">
+<div class="w-6 h-6 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl rounded-tl-none text-[11px] leading-relaxed max-w-[85%] p-2">
+                            Great choice. That section covers how synaptic pruning works. Should I generate flashcards?
+                        </div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex gap-2">
+<div class="w-6 h-6 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl rounded-tl-none flex gap-1 p-2">
+<div class="w-1.5 h-1.5 bg-outline rounded-full opacity-30"></div>
+<div class="w-1.5 h-1.5 bg-outline rounded-full opacity-60"></div>
+<div class="w-1.5 h-1.5 bg-outline rounded-full opacity-30"></div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="bg-white border-t border-outline-variant/10 p-3">
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-2xl pl-4 pr-10 text-xs focus:ring-2 focus:ring-primary/20 placeholder:text-outline-variant py-2" id="ai-chat-input" placeholder="Ask a question..." type="text"/>
+<button class="absolute right-1.5 top-1.5 w-7 h-7 bg-primary text-white rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all" id="ai-chat-send-btn" type="button">
+<span class="material-symbols-outlined text-xs" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<button class="hidden mt-2 ml-auto w-12 h-12 rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:scale-105 active:scale-95 transition-all items-center justify-center" id="ai-chat-open-btn" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="forum">forum</span>
+</button>
+</div>
+</main>
+<script>
+  const aiChatWindow = document.getElementById("ai-chat-window");
+  const aiChatCloseButton = document.getElementById("ai-chat-close-btn");
+  const aiChatMinimizeButton = document.getElementById("ai-chat-minimize-btn");
+  const aiChatOpenButton = document.getElementById("ai-chat-open-btn");
+  const aiChatMessages = document.getElementById("ai-chat-messages");
+  const aiChatInput = document.getElementById("ai-chat-input");
+  const aiChatSendButton = document.getElementById("ai-chat-send-btn");
+  const aiChatTyping = document.getElementById("ai-chat-typing");
+
+  function closeAiChat() {
+    aiChatWindow.classList.add("hidden");
+    aiChatOpenButton.classList.remove("hidden");
+    aiChatOpenButton.classList.add("flex");
+  }
+
+  function openAiChat() {
+    aiChatWindow.classList.remove("hidden");
+    aiChatOpenButton.classList.add("hidden");
+    aiChatOpenButton.classList.remove("flex");
+    aiChatInput.focus();
+  }
+
+  function scrollMessagesToBottom() {
+    aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+  }
+
+  function buildUserMessageElement(message) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "flex flex-row-reverse gap-2";
+    wrapper.innerHTML = `
+      <div class="bg-primary text-white rounded-2xl rounded-tr-none text-[11px] leading-relaxed max-w-[85%] p-2"></div>
+    `;
+    wrapper.querySelector("div").textContent = message;
+    return wrapper;
+  }
+
+  function buildBotMessageElement(message) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "flex gap-2";
+    wrapper.innerHTML = `
+      <div class="w-6 h-6 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+        <span class="material-symbols-outlined text-xs text-primary" data-icon="smart_toy">smart_toy</span>
+      </div>
+      <div class="bg-surface-container-low rounded-2xl rounded-tl-none text-[11px] leading-relaxed max-w-[85%] p-2"></div>
+    `;
+    wrapper.querySelector("div:last-child").textContent = message;
+    return wrapper;
+  }
+
+  const AI_CHAT_API_URL = "http://localhost:8080/api/chat";
+  const AI_CHAT_FALLBACK_REPLY = "I can’t reach the server right now. Please check your backend and try again.";
+
+  async function getBotReply(userMessage) {
+    try {
+      const response = await fetch(AI_CHAT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userMessage })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data.reply || data.message || AI_CHAT_FALLBACK_REPLY;
+    } catch (error) {
+      console.error("AI chat request failed:", error);
+      return AI_CHAT_FALLBACK_REPLY;
+    }
+  }
+
+  async function sendMessage() {
+    const message = aiChatInput.value.trim();
+    if (!message) return;
+
+    aiChatMessages.appendChild(buildUserMessageElement(message));
+    aiChatInput.value = "";
+    aiChatInput.disabled = true;
+    aiChatSendButton.disabled = true;
+    aiChatSendButton.classList.add("opacity-70", "cursor-not-allowed");
+    scrollMessagesToBottom();
+
+    aiChatTyping.classList.remove("hidden");
+    scrollMessagesToBottom();
+
+    const botReply = await getBotReply(message);
+    window.setTimeout(() => {
+      aiChatTyping.classList.add("hidden");
+      aiChatMessages.appendChild(buildBotMessageElement(botReply));
+      aiChatInput.disabled = false;
+      aiChatSendButton.disabled = false;
+      aiChatSendButton.classList.remove("opacity-70", "cursor-not-allowed");
+      aiChatInput.focus();
+      scrollMessagesToBottom();
+    }, 700);
+  }
+
+  aiChatCloseButton.addEventListener("click", closeAiChat);
+  aiChatMinimizeButton.addEventListener("click", closeAiChat);
+  aiChatOpenButton.addEventListener("click", openAiChat);
+  aiChatSendButton.addEventListener("click", sendMessage);
+  aiChatInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") sendMessage();
+  });
+</script>
+</body></html>
